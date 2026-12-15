@@ -18,7 +18,11 @@ HTML = '''<!doctype html><html lang="ja"><head><meta charset="utf-8">
 </div></main></body></html>'''
 
 with sync_playwright() as p:
-    html = HTML.replace('<link rel="stylesheet" href="style.css">', '<style>' + (ROOT / 'style.css').read_text() + '</style>').replace('<script defer src="script.js"></script>', '<script>' + (ROOT / 'script.js').read_text() + '</script>')
+    # Reproduce DokuWiki's media wrappers rather than loading style.css directly.
+    css = '@media screen {\n' + (ROOT / 'style.css').read_text() + '\n}\n'
+    css += (ROOT / 'all.css').read_text()
+    css += '@media print {\n' + (ROOT / 'print.css').read_text() + '\n}\n'
+    html = HTML.replace('<link rel="stylesheet" href="style.css">', '<style>' + css + '</style>').replace('<script defer src="script.js"></script>', '<script>' + (ROOT / 'script.js').read_text() + '</script>')
     opts = {'args': ['--no-sandbox']}
     if os.environ.get('CHROMIUM_PATH'):
         opts['executable_path'] = os.environ['CHROMIUM_PATH']
