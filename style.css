@@ -1,0 +1,32 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+/* DokuWiki wraps style.css in @media screen when building its CSS bundle. */
+#dokuwiki__content .cs-section-hidden { display: none !important; }
+#dokuwiki__content .cs-heading { cursor: pointer; }
+#dokuwiki__content .cs-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    width: 1.35em;
+    min-height: 1.35em;
+    margin: 0 .3em 0 0;
+    padding: .1em;
+    color: inherit;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: .2em;
+    font: inherit;
+    cursor: pointer;
+    box-shadow: none;
+}
+#dokuwiki__content .cs-toggle:hover,
+#dokuwiki__content .cs-toggle:focus-visible { border-color: currentColor; }
+#dokuwiki__content .cs-chevron {
+    display: inline-block;
+    width: .42em;
+    height: .42em;
+    border: solid currentColor;
+    border-width: 0 .11em .11em 0;
+    transform: rotate(-45deg);
+}
+#dokuwiki__content .cs-toggle[aria-expanded="true"] .cs-chevron { transform: rotate(45deg); }
